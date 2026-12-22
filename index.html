@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHARSY Bites · Négociant & saveurs marocaines</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #102d25;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f3ebdd;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'El Messiri', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .accent-text {
+      color: #d8a653;
+    }
+
+    .accent-bg {
+      background-color: #d8a653;
+      color: #102d25;
+    }
+
+    section {
+      padding: 80px 0;
+      position: relative;
+      scroll-margin-top: 90px;
+    }
+
+    /* ----- NAVBAR ----- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid #35594c;
+      position: sticky;
+      top: 0;
+      background: #102d25;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'El Messiri', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f3ebdd;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .logo span {
+      color: #d8a653;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #f3ebdd;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #d8a653;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #d8a653;
+      background: transparent;
+      color: #d8a653;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: #d8a653;
+      color: #102d25;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #f3ebdd;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding: 40px 0 60px;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+
+    .hero-content h1 {
+      font-size: 54px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: #c5bba8;
+      margin: 20px 0 28px;
+      max-width: 500px;
+    }
+
+    .hero-image {
+      flex: 1 1 340px;
+      background: #183a30;
+      border-radius: 40px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #35594c;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid #35594c;
+    }
+
+    .hero-image .tagline {
+      font-size: 24px;
+      font-family: 'El Messiri', sans-serif;
+      margin-top: 20px;
+      color: #f3ebdd;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #8d4936;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background: #d8a653;
+      border: none;
+      color: #102d25;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px rgba(216, 166, 83, 0.3);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #c48f3a;
+      transform: translateY(-2px);
+    }
+
+    /* ----- ABOUT / NEGOCIANT ----- */
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .col-text {
+      flex: 1 1 320px;
+    }
+
+    .col-text h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .col-text p {
+      color: #c5bba8;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    .col-visual {
+      flex: 1 1 300px;
+      background: #24483b;
+      border-radius: 30px;
+      padding: 30px;
+      border-left: 8px solid #d8a653;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .col-visual img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #35594c;
+    }
+
+    .col-visual blockquote {
+      font-style: italic;
+      font-size: 18px;
+      color: #f3ebdd;
+      font-weight: 400;
+    }
+
+    /* ----- PRODUCTS / BITES GRID ----- */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 36px;
+    }
+
+    .section-header a {
+      color: #d8a653;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .bites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .bite-card {
+      background: #183a30;
+      border-radius: 28px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.25s;
+      border: 1px solid #35594c;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bite-card:hover {
+      background: #24483b;
+      transform: translateY(-6px);
+      border-color: #d8a653;
+    }
+
+    .bite-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #35594c;
+    }
+
+    .bite-card h3 {
+      font-size: 22px;
+      font-family: 'El Messiri', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .bite-card p {
+      color: #c5bba8;
+      font-size: 15px;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .bite-tag {
+      display: inline-block;
+      background: #8d4936;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #f3ebdd;
+    }
+
+    /* ----- CONTACT / INFOS ----- */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      background: #183a30;
+      border-radius: 48px;
+      padding: 50px 40px;
+      border: 1px solid #35594c;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-item i {
+      font-size: 28px;
+      color: #d8a653;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #102d25;
+      border-radius: 50%;
+    }
+
+    .contact-item div span {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      color: #c5bba8;
+    }
+
+    .contact-item div strong {
+      font-size: 18px;
+      color: #f3ebdd;
+    }
+
+    /* ----- EXTRA CONTENT SECTIONS ----- */
+    .story-section {
+      background: #183a30;
+      border-radius: 48px;
+      padding: 60px 40px;
+      border: 1px solid #35594c;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .story-item {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .story-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #35594c;
+    }
+
+    .story-item h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .story-item p {
+      color: #c5bba8;
+      font-size: 15px;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .testimonial-card {
+      background: #183a30;
+      border-radius: 28px;
+      padding: 30px;
+      border: 1px solid #35594c;
+    }
+
+    .testimonial-card i {
+      color: #d8a653;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card p {
+      color: #c5bba8;
+      font-size: 16px;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card strong {
+      color: #f3ebdd;
+      font-size: 16px;
+    }
+
+    .testimonial-card span {
+      display: block;
+      color: #c5bba8;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #35594c;
+      background: #183a30;
+      height: 220px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.05);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      background: #183a30;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid #35594c;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: #d8a653;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item h4 {
+      font-size: 18px;
+      color: #f3ebdd;
+      margin: 0;
+    }
+
+    .faq-item .fa-chevron-down {
+      color: #d8a653;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .fa-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: #c5bba8;
+      font-size: 15px;
+      margin-top: 0;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      margin-top: 12px;
+    }
+
+    /* Contact Form */
+    .contact-form-section {
+      background: #183a30;
+      border-radius: 48px;
+      padding: 60px 40px;
+      border: 1px solid #35594c;
+    }
+
+    .contact-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .contact-form-grid input,
+    .contact-form-grid textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid #35594c;
+      background: #102d25;
+      color: #f3ebdd;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form-grid input:focus,
+    .contact-form-grid textarea:focus {
+      border-color: #d8a653;
+    }
+
+    .contact-form-grid input::placeholder,
+    .contact-form-grid textarea::placeholder {
+      color: #c5bba8;
+    }
+
+    .contact-form-grid textarea {
+      grid-column: 1 / -1;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form-grid button {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .form-success {
+      display: none;
+      background: #24483b;
+      border: 1px solid #d8a653;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      color: #d8a653;
+      font-weight: 500;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      padding: 40px 0 30px;
+      border-top: 1px solid #35594c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #c5bba8;
+      font-size: 14px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'El Messiri', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #f3ebdd;
+    }
+
+    .footer-logo img {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+    }
+
+    .footer-logo span {
+      color: #d8a653;
+    }
+
+    .social-links a {
+      color: #c5bba8;
+      margin-left: 24px;
+      font-size: 20px;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #d8a653;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 0;
+        order: 3;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-actions {
+        margin-left: auto;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 40px;
+      }
+      .section-header {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .contact-row {
+        padding: 30px 20px;
+      }
+      .story-section,
+      .contact-form-section {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <a href="#accueil" class="logo">
+        <img src="logo.png" alt="SHARSY Bites logo">
+        SHARSY<span> bites</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#accueil">Accueil</a>
+        <a href="#negociant">Négociant</a>
+        <a href="#saveurs">Saveurs</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn-outline"><i class="fas fa-phone-alt"></i> Commander</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-truck" style="margin-right: 6px;"></i> Négociant · Casablanca</div>
+        <h1>Le goût <span class="accent-text">authentique</span> du Maroc, livré chez vous.</h1>
+        <p>SHARSY Bites sélectionne pour vous les meilleures saveurs marocaines : épices, douceurs, et spécialités locales. Un service de négociant passionné, basé à Casablanca.</p>
+        <a href="#saveurs" class="btn-primary"><i class="fas fa-shopping-bag"></i> Découvrir nos produits</a>
+      </div>
+      <div class="hero-image">
+        <img src="hero.jpg" alt="Tajine marocain traditionnel">
+        <div class="tagline">Saveurs du terroir</div>
+        <div style="color: #c5bba8; font-size: 15px; margin-top: 12px;">Tajines · Couscous · Pâtisseries</div>
+      </div>
+    </section>
+
+    <!-- NÉGOCIANT SECTION -->
+    <section id="negociant">
+      <div class="two-col">
+        <div class="col-text">
+          <h2>Négociant en <span class="accent-text">produits marocains</span></h2>
+          <p>Depuis Casablanca, nous parcourons les souks et les coopératives pour dénicher des produits d'exception. Épices de qualité, huiles essentielles, dattes, miel, et spécialités sucrées : SHARSY Bites est votre pont direct avec les producteurs locaux.</p>
+          <p>Que vous soyez un professionnel ou un particulier, nous assurons une livraison rapide et un accompagnement personnalisé.</p>
+          <a href="#contact" class="btn-primary" style="margin-top: 8px;"><i class="fas fa-envelope"></i> Nous contacter</a>
+        </div>
+        <div class="col-visual">
+          <img src="negociant.jpg" alt="Épices marocaines sur un souk">
+          <blockquote>« Un négociant de confiance, une saveur inégalée. »</blockquote>
+          <p style="color: #c5bba8; margin-top: 20px; font-size: 15px;">— L'équipe SHARSY</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BITES / PRODUITS -->
+    <section id="saveurs">
+      <div class="section-header">
+        <h2>Nos <span class="accent-text">bites</span> marocaines</h2>
+        <a href="#contact">Voir tout <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="bites-grid">
+        <div class="bite-card">
+          <img src="cornes.jpg" alt="Cornes de gazelle">
+          <h3>Cornes de gazelle</h3>
+          <p>Pâtisserie fine à la fleur d'oranger et amandes.</p>
+          <span class="bite-tag">Fait main</span>
+        </div>
+        <div class="bite-card">
+          <img src="the.jpg" alt="Thé à la menthe marocain">
+          <h3>Thé à la menthe</h3>
+          <p>Le classique marocain, avec une touche de miel.</p>
+          <span class="bite-tag">Signature</span>
+        </div>
+        <div class="bite-card">
+          <img src="tajine.jpg" alt="Tajine d'agneau">
+          <h3>Tajine d'agneau</h3>
+          <p>Préparation traditionnelle, épices douces.</p>
+          <span class="bite-tag">Épicé</span>
+        </div>
+        <div class="bite-card">
+          <img src="msemen.jpg" alt="Pain msemen marocain">
+          <h3>Pain msemen</h3>
+          <p>Feuilleté, moelleux, parfait pour le petit-déjeuner.</p>
+          <span class="bite-tag">Artisanal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY / NOTRE HISTOIRE -->
+    <section class="story-section" id="histoire">
+      <h2 style="font-size: 36px; text-align: center;">Notre <span class="accent-text">histoire</span></h2>
+      <p style="text-align: center; color: #c5bba8; max-width: 700px; margin: 16px auto 0;">SHARSY Bites est né d'une passion pour les saveurs authentiques du Maroc. Nous parcourons le pays pour vous offrir le meilleur.</p>
+      <div class="story-grid">
+        <div class="story-item">
+          <img src="story1.jpg" alt="Famille marocaine autour d'un couscous">
+          <h3>Nos racines</h3>
+          <p>Une histoire de famille et de traditions transmises de génération en génération.</p>
+        </div>
+        <div class="story-item">
+          <img src="story2.jpg" alt="Producteur local de dattes">
+          <h3>Nos producteurs</h3>
+          <p>Nous travaillons directement avec des coopératives locales pour garantir qualité et équité.</p>
+        </div>
+        <div class="story-item">
+          <img src="story3.jpg" alt="Livraison de produits marocains">
+          <h3>Notre promesse</h3>
+          <p>Des produits frais, authentiques et livrés avec le sourire à Casablanca et partout au Maroc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="galerie">
+      <div class="section-header">
+        <h2>Galerie <span class="accent-text">gourmande</span></h2>
+        <a href="#contact">Voir plus <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="gallery1.jpg" alt="Pastilla marocaine">
+        </div>
+        <div class="gallery-item">
+          <img src="gallery2.jpg" alt="Chebakia au miel et sésame">
+        </div>
+        <div class="gallery-item">
+          <img src="gallery3.jpg" alt="Harira et dattes">
+        </div>
+        <div class="gallery-item">
+          <img src="gallery4.jpg" alt="Petit-déjeuner marocain">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <h2 style="font-size: 36px; text-align: center; margin-bottom: 16px;">Ils nous <span class="accent-text">font confiance</span></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>« Des produits d'une qualité exceptionnelle, et un service client irréprochable. Je recommande SHARSY Bites les yeux fermés ! »</p>
+          <strong>Amine B.</strong>
+          <span>Casablanca</span>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>« Les meilleures cornes de gazelle que j'ai goûtées depuis longtemps. On sent le vrai fait main. »</p>
+          <strong>Salma R.</strong>
+          <span>Rabat</span>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>« Un négociant sérieux et passionné. La livraison est rapide et les produits sont toujours frais. »</p>
+          <strong>Youssef M.</strong>
+          <span>Marrakech</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h2 style="font-size: 36px; text-align: center; margin-bottom: 16px;">Questions <span class="accent-text">fréquentes</span></h2>
+      <div class="faq-grid">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <h4>Livrez-vous partout au Maroc ?</h4>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, nous livrons à Casablanca et dans toutes les grandes villes du Maroc. Contactez-nous pour les détails.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <h4>Quels sont vos délais de livraison ?</h4>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>À Casablanca, la livraison est effectuée sous 24 à 48h. Pour les autres villes, comptez 48 à 72h.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <h4>Puis-je commander pour un événement ?</h4>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Absolument ! Nous proposons des services personnalisés pour les mariages, anniversaires et événements d'entreprise.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <h4>Vos produits sont-ils certifiés ?</h4>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Nous travaillons avec des coopératives certifiées et respectons les normes d'hygiène les plus strictes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-form-section" id="contact">
+      <h2 style="font-size: 36px; text-align: center;">Parlons de vos <span class="accent-text">envies</span></h2>
+      <p style="text-align: center; color: #c5bba8; max-width: 600px; margin: 16px auto 0;">Une commande, un événement, une question ? Écrivez-nous et nous vous répondrons rapidement.</p>
+      <form id="contactForm" class="contact-form-grid" onsubmit="return handleSubmit(event)">
+        <input type="text" id="name" placeholder="Votre nom" required>
+        <input type="email" id="email" placeholder="Votre email" required>
+        <input type="tel" id="phone" placeholder="Votre téléphone">
+        <textarea id="message" placeholder="Votre message..." required></textarea>
+        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> Merci ! Votre message a bien été envoyé. Nous vous répondrons sous 24h.
+      </div>
+    </section>
+
+    <!-- CONTACT / INFOS -->
+    <section style="padding-top: 20px;">
+      <div class="contact-row">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <span>Adresse</span>
+            <strong>CASABLANCA, 20060</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <span>Téléphone</span>
+            <strong>+212 644 634 170</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <span>Email</span>
+            <strong>contact@sharsy.delivery</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="container">
+    <div class="footer-logo">
+      <img src="logo.png" alt="SHARSY Bites logo">
+      SHARSY<span> bites</span>
+    </div>
+    <div style="margin: 10px 0;">© 2025 SHARSY Bites — Négociant & saveurs marocaines</div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // FAQ accordion
+    function toggleFaq(item) {
+      item.classList.toggle('open');
+    }
+
+    // Contact form submission
+    function handleSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return false;
+      }
+
+      // Show success message
+      const success = document.getElementById('formSuccess');
+      success.classList.add('show');
+
+      // Reset form
+      document.getElementById('contactForm').reset();
+
+      // Hide success message after 6 seconds
+      setTimeout(() => {
+        success.classList.remove('show');
+      }, 6000);
+
+      return false;
+    }
+  </script>
+</body>
+</html>
